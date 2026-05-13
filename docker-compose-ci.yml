@@ -1,0 +1,11 @@
+---
+services:
+  api:
+    build:
+      context: .
+      labels:
+        app_version: "${CIRCLE_SHA1}"
+      target: test
+    image: weather
+    command: |
+      npm test

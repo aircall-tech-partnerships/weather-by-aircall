@@ -1,0 +1,26 @@
+---
+version: '3.7'
+ 
+services:
+  api:
+    build:
+      context: .
+      labels:
+        app_version: "${CIRCLE_SHA1:-local}"
+    image: weather
+    env_file: .env
+    tty: true
+    stdin_open: true
+    ports:
+      - "5000:5000"
+    depends_on: [dynamodb]
+    command: |
+      npm start
+ 
+  dynamodb:
+    image: amazon/dynamodb-local
+    hostname: dynamodb-local
+    container_name: dynamodb-local
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+    ports:
+      - "8000:8000"
